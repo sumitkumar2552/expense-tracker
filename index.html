@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <h1>Expense Tracker</h1>
+
+    <!-- Summary -->
+    <div class="summary">
+        <div>Income<br><span id="income">₹0</span></div>
+        <div>Expense<br><span id="expense">₹0</span></div>
+        <div>Balance<br><span id="balance">₹0</span></div>
+    </div>
+
+    <!-- Add Transaction -->
+    <div class="form">
+        <input type="date" id="date">
+        <input type="text" id="desc" placeholder="Description">
+        <select id="category">
+            <option value="">Select Category</option>
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Entertainment</option>
+            <option>Shopping</option>
+            <option>Other</option>
+        </select>
+        <input type="number" id="amount" placeholder="Amount">
+        <select id="type">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+        </select>
+        <button onclick="addTransaction()">Add</button>
+    </div>
+
+    <!-- Filter -->
+    <select id="filter" onchange="renderTransactions()">
+        <option value="All">All Categories</option>
+        <option>Food</option>
+        <option>Transport</option>
+        <option>Entertainment</option>
+        <option>Shopping</option>
+        <option>Other</option>
+    </select>
+
+    <!-- Transaction List -->
+    <ul id="list"></ul>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
